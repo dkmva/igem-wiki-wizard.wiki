@@ -12,15 +12,44 @@ A theme is a folder that contains the styles and markup files. In order for the 
        ├──css
        ├──fonts
        ├──images
-       └──js
+       ├──js
+       └──preview.png
 
 ##Templates
-This subfolder contains three subfolders, includes, pages, and sections. The HTML files for the theme should be placed in these folders. They can then be selected from the administration panel.
+This subfolder contains three subfolders, includes, pages, and sections. The HTML files for the theme should be placed in these folders. They can then be selected from the administration panel. The template engine is (http://jinja.pocoo.org/)[Jinja2]. Templates are written in a mix of HTML and python. More information can be found on the Jinja2 website. The following sections will contain some examples of this syntax.
+
 ###Pages
 HTML files put in the pages folder can be selected as page templates. They should contain markup that loads the section templates into the page. As an example, the following code will load the sections rendering the chosen template, with a fallback to a default section template called _section.html_
 
     {% for section in page.sections %}
-        {% include theme(section.template or 'sections/section.html') %}
+      {% include theme(section.template or 'sections/section.html') %}
+    {% endfor %}
+
+###Sections
+HTML files put in the sections folder can be selected as section templates. These templates are nested into the page as described above. Therefore they should only contain partial markup for the section. Templates in this folder could be a default section template, as well as templates for listing members, advisors or sponsors. A template for a reference list should also be included in order to use the automatic reference system.
+
+####Members etc
+In order to dynamically include eg. members or advisors, a loop should be included in the template that loads these. They are included by looping over the _entities_ and including those with a specific role. eg. member. For example:
+
+    {% for member in entities if member.role and member.role.lower() == 'member' %}
+      <div class="row">
+        <div class="col-md-12">
+          <h3>{{ member.name }}</h3>
+        </div>
+        <div class="col-md-2">
+          {% if member.image %}<img src="{{ url_for('static', filename=member.image) }}">{% endif %}
+        </div>
+        <div class="col-md-10">
+          {{ member.description | safe}}
+        </div>
+      </div>
+    {% endfor %}
+
+####References
+The reference section template should include markup to list the references. For example:
+
+    {% for reference in references %}
+      <li>{{reference | safe}}</li>
     {% endfor %}
 
 ##Static
