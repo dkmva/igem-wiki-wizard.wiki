@@ -44,6 +44,8 @@ HTML files put in the pages folder can be selected as page templates. They shoul
 ###Sections
 HTML files put in the sections folder can be selected as section templates. These templates are nested into the page as described above. Therefore they should only contain partial markup for the section. Templates in this folder could be a default section template, as well as templates for listing members, advisors or sponsors. A template for a reference list should also be included in order to use the automatic reference system.
 
+The section template should include the section content. This is included by putting `{{ section.html | safe }}` somewhere in the markup.
+
 ####Members etc
 In order to dynamically include eg. members or advisors, a loop should be included in the template that loads these. They are included by looping over the _entities_ and including those with a specific role. eg. member. For example:
 
@@ -69,3 +71,10 @@ The reference section template should include markup to list the references. For
     {% endfor %}
 
 ##Static
+Inside the static folder are the fonts, sylesheets, images, and javascript files that are used by the theme. By placing the css and js files in corresponding subfolders, they can be edited from the administration panel with syntax highlighting.
+
+##Advanced
+###Template inheritance
+An advantage of the Jinja2 engine is, that it allows inheritance from other templates. This can be used to eg. create a master template for pages, that specific page templates can inherit from, thus keeping generic information in a single file. The same can be done with sections. More information on this can be found on the Jinja2 and Flask-Themes2 websites.
+
+If the first character of a template file is '_', it will not be shown in the dropdown for template selection, but it can still be used for template inheritance.
