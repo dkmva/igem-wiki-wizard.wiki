@@ -15,6 +15,21 @@ A theme is a folder that contains the styles and markup files. In order for the 
        ├──js
        └──preview.png
 
+##info.json
+The [info.json](http://flask-themes2.readthedocs.io/en/latest/#info-json-fields) file contains information about the theme. Some fields a required and some are optional, as can be seen in the link. The identifier should be identical to the foldername of the theme, and name, description are shown in the administration panel when selecting between themes.
+    {
+        "identifier":   "<theme_folder>",
+        "application":  "WikiWizard",
+        "name":         "<theme_name>",
+        "description":  "<theme_description>",
+        "author":       "<author_name>",
+        "website":      "",
+        "license":      "",
+        "preview":      "preview.png",
+        "doctype":      "html5",
+        "version":      "1.0.0"
+    }
+
 ##Templates
 This subfolder contains three subfolders, includes, pages, and sections. The HTML files for the theme should be placed in these folders. They can then be selected from the administration panel. The template engine is (http://jinja.pocoo.org/)[Jinja2]. Templates are written in a mix of HTML and python. More information can be found on the Jinja2 website. The following sections will contain some examples of this syntax.
 
