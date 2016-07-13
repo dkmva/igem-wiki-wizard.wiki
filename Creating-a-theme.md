@@ -32,7 +32,7 @@ The [info.json](http://flask-themes2.readthedocs.io/en/latest/#info-json-fields)
     }
 
 ##Templates
-This subfolder contains three subfolders, includes, pages, and sections. The HTML files for the theme should be placed in these folders. They can then be selected from the administration panel. The template engine is (http://jinja.pocoo.org/)[Jinja2]. Templates are written in a mix of HTML and python. More information can be found on the Jinja2 website. The following sections will contain some examples of this syntax.
+This subfolder contains three subfolders, includes, pages, and sections. The HTML files for the theme should be placed in these folders. They can then be selected from the administration panel. The template engine is [Jinja2](http://jinja.pocoo.org/). Templates are written in a mix of HTML and python. More information can be found on the Jinja2 website. The following sections will contain some examples of this syntax.
 
 ###Pages
 HTML files put in the pages folder can be selected as page templates. They should contain markup that loads the section templates into the page. As an example, the following code will load the sections rendering the chosen template, with a fallback to a default section template called _section.html_
