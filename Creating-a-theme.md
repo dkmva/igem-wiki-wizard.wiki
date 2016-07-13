@@ -17,6 +17,7 @@ A theme is a folder that contains the styles and markup files. In order for the 
 
 ##info.json
 The [info.json](http://flask-themes2.readthedocs.io/en/latest/#info-json-fields) file contains information about the theme. Some fields a required and some are optional, as can be seen in the link. The identifier should be identical to the foldername of the theme, and name, description are shown in the administration panel when selecting between themes.
+
     {
         "identifier":   "<theme_folder>",
         "application":  "WikiWizard",
